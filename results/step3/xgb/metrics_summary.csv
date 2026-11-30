@@ -1,0 +1,41 @@
+portfolio,target_mode,target_name,aggregation,feature_set,selected_p,MAE,RMSE,MAPE_%,DA_%,DM_stat_vs_base,DM_pvalue,significant_005,DM_stat_vs_RW,DM_pvalue_vs_RW,RMSE_vs_RW
+diversified_9,portfolio,diversified_9,direct,naive_rw,RW,1068.6047,1363.8414,0.5039,,,,False,,,1.0
+diversified_9,portfolio,diversified_9,direct,baseline,"XGB(window=5, max_depth=2)",1075.2149,1365.5906,0.5074,52.9101,,,False,0.1236,0.9018,1.0013
+diversified_9,portfolio,diversified_9,direct,with_gt_macro,"XGB(window=5, max_depth=2)",1077.4649,1366.1613,0.5084,52.381,0.3817,0.7031,False,0.169,0.8659,1.0017
+diversified_9,portfolio,diversified_9,direct,with_gt_asset,"XGB(window=5, max_depth=2)",1091.0454,1384.7017,0.5149,52.9101,1.6255,0.1057,False,0.9863,0.3253,1.0153
+diversified_9,portfolio,diversified_9,bottom_up,baseline,per_asset,1060.9606,1356.5529,0.5005,53.4392,-1.0448,0.2975,False,-0.5123,0.6091,0.9947
+diversified_9,portfolio,diversified_9,bottom_up,with_gt_asset,per_asset,1060.2209,1356.9409,0.5002,52.381,-0.9737,0.3315,False,-0.4876,0.6264,0.9949
+diversified_9,single_asset,MSFT,single,naive_rw,RW,3.5314,4.6251,1.0929,,,,False,,,1.0
+diversified_9,single_asset,MSFT,single,baseline,"XGB(window=10, max_depth=2)",3.5467,4.6094,1.0995,54.4974,,,False,-0.3865,0.6996,0.9966
+diversified_9,single_asset,MSFT,single,with_gt_macro,"XGB(window=10, max_depth=2)",3.5503,4.6074,1.1007,53.9683,-0.2849,0.776,False,-0.4755,0.635,0.9962
+diversified_9,single_asset,MSFT,single,with_gt_asset,"XGB(window=10, max_depth=2)",3.5268,4.5859,1.0934,55.5556,-0.861,0.3904,False,-0.8458,0.3987,0.9915
+tech_heavy,portfolio,tech_heavy,direct,naive_rw,RW,2661.7863,3370.3573,0.8234,,,,False,,,1.0
+tech_heavy,portfolio,tech_heavy,direct,baseline,"XGB(window=10, max_depth=2)",2639.0071,3331.9499,0.8168,52.381,,,False,-1.274,0.2042,0.9886
+tech_heavy,portfolio,tech_heavy,direct,with_gt_macro,"XGB(window=10, max_depth=2)",2637.0217,3330.3699,0.8162,52.381,-0.4931,0.6226,False,-1.3668,0.1733,0.9881
+tech_heavy,portfolio,tech_heavy,direct,with_gt_asset,"XGB(window=10, max_depth=3)",2686.7866,3377.5709,0.8316,52.9101,0.8938,0.3726,False,0.1037,0.9175,1.0021
+tech_heavy,portfolio,tech_heavy,bottom_up,baseline,per_asset,2653.0232,3344.9417,0.8216,53.4392,0.7128,0.4769,False,-0.821,0.4127,0.9925
+tech_heavy,portfolio,tech_heavy,bottom_up,with_gt_asset,per_asset,2647.433,3338.1822,0.82,52.9101,0.3065,0.7596,False,-1.1163,0.2657,0.9905
+tech_heavy,single_asset,MSFT,single,naive_rw,RW,3.5314,4.6251,1.0929,,,,False,,,1.0
+tech_heavy,single_asset,MSFT,single,baseline,"XGB(window=10, max_depth=2)",3.5467,4.6094,1.0995,54.4974,,,False,-0.3865,0.6996,0.9966
+tech_heavy,single_asset,MSFT,single,with_gt_macro,"XGB(window=10, max_depth=2)",3.5503,4.6074,1.1007,53.9683,-0.2849,0.776,False,-0.4755,0.635,0.9962
+tech_heavy,single_asset,MSFT,single,with_gt_asset,"XGB(window=10, max_depth=2)",3.5268,4.5859,1.0934,55.5556,-0.861,0.3904,False,-0.8458,0.3987,0.9915
+defensive,portfolio,defensive,direct,naive_rw,RW,641.4586,800.1414,0.4208,,,,False,,,1.0
+defensive,portfolio,defensive,direct,baseline,"XGB(window=5, max_depth=2)",650.0238,798.942,0.4265,49.2063,,,False,-0.1903,0.8493,0.9985
+defensive,portfolio,defensive,direct,with_gt_macro,"XGB(window=10, max_depth=3)",651.8781,807.4715,0.4276,49.7354,0.9193,0.3591,False,0.8442,0.3996,1.0092
+defensive,portfolio,defensive,direct,with_gt_asset,"XGB(window=10, max_depth=2)",650.6887,809.0667,0.4268,52.381,1.0273,0.3056,False,1.0752,0.2837,1.0112
+defensive,portfolio,defensive,bottom_up,baseline,per_asset,663.4242,818.9694,0.435,48.1481,1.6304,0.1047,False,1.6385,0.103,1.0235
+defensive,portfolio,defensive,bottom_up,with_gt_asset,per_asset,667.474,824.1782,0.4376,46.5608,1.9629,0.0511,False,1.95,0.0527,1.03
+defensive,single_asset,JNJ,single,naive_rw,RW,1.0467,1.5471,0.7138,,,,False,,,1.0
+defensive,single_asset,JNJ,single,baseline,"XGB(window=10, max_depth=2)",1.1038,1.6767,0.7504,48.1481,,,False,1.381,0.1689,1.0837
+defensive,single_asset,JNJ,single,with_gt_macro,"XGB(window=10, max_depth=2)",1.0949,1.6587,0.7444,51.8519,-1.6458,0.1015,False,1.2912,0.1982,1.0721
+defensive,single_asset,JNJ,single,with_gt_asset,"XGB(window=10, max_depth=2)",1.105,1.6785,0.7514,48.6772,0.3168,0.7517,False,1.3699,0.1724,1.0849
+commodities_tilted,portfolio,commodities_tilted,direct,naive_rw,RW,998.9291,1327.9634,0.5424,,,,False,,,1.0
+commodities_tilted,portfolio,commodities_tilted,direct,baseline,"XGB(window=5, max_depth=2)",1025.3433,1348.1196,0.5567,49.2063,,,False,1.3253,0.1867,1.0152
+commodities_tilted,portfolio,commodities_tilted,direct,with_gt_macro,"XGB(window=5, max_depth=2)",1021.7468,1343.6345,0.5549,49.7354,-1.9226,0.056,False,1.1111,0.2679,1.0118
+commodities_tilted,portfolio,commodities_tilted,direct,with_gt_asset,"XGB(window=5, max_depth=2)",1033.5378,1360.0541,0.5617,51.8519,0.7129,0.4768,False,1.1402,0.2557,1.0242
+commodities_tilted,portfolio,commodities_tilted,bottom_up,baseline,per_asset,998.3248,1322.2214,0.542,53.4392,-1.8133,0.0714,False,-0.4868,0.627,0.9957
+commodities_tilted,portfolio,commodities_tilted,bottom_up,with_gt_asset,per_asset,1001.1333,1318.8918,0.5438,54.4974,-1.7849,0.0759,False,-0.7098,0.4787,0.9932
+commodities_tilted,single_asset,MSFT,single,naive_rw,RW,3.5314,4.6251,1.0929,,,,False,,,1.0
+commodities_tilted,single_asset,MSFT,single,baseline,"XGB(window=10, max_depth=2)",3.5467,4.6094,1.0995,54.4974,,,False,-0.3865,0.6996,0.9966
+commodities_tilted,single_asset,MSFT,single,with_gt_macro,"XGB(window=10, max_depth=2)",3.5503,4.6074,1.1007,53.9683,-0.2849,0.776,False,-0.4755,0.635,0.9962
+commodities_tilted,single_asset,MSFT,single,with_gt_asset,"XGB(window=10, max_depth=2)",3.5268,4.5859,1.0934,55.5556,-0.861,0.3904,False,-0.8458,0.3987,0.9915
