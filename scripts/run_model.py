@@ -1,23 +1,13 @@
 """
-Wspólny skrypt uruchamiający dowolny model na tych samych danych i w ten sam sposób co AR z etapu 2.
+Etap 3: uruchamia wybrany model z src/models/ tak samo jak AR w etapie 2
+(te same portfele, cele, warianty GT, miary błędów i testy Diebolda-Mariano).
 
-Dla każdego portfela liczy:
-  1. portfel - prognoza bezpośrednia (warianty: bez GT, GT makro, GT aktywa),
-  2. portfel - prognoza oddolna (osobny model dla każdego aktywa; bez GT i GT aktywa),
-  3. pojedyncza spółka (bez GT, GT makro, GT aktywa),
-oraz model naiwny, miary błędów i testy Diebolda-Mariano (vs model naiwny, vs ten sam model bez GT).
-
-Model wskazuje się nazwą pliku z src/models/ (klasa Model), np.:
-    python -m scripts.run_model --model ar --synthetic          # test na danych sztucznych
-    python -m scripts.run_model --model ar --all-presets        # wszystkie portfele, prawdziwe dane
-
-Wyniki: results/step3/<model>/<przebieg>/ (metrics_summary.csv, config.json, pred_*.csv, wykresy),
-gdzie <przebieg> = s<seed> albo s<seed>_<tag>. Każdy przebieg ma osobny folder, więc nic się nie nadpisuje.
+    python -m scripts.run_model --model ar --synthetic
+    python -m scripts.run_model --model ar --all-presets
 """
 
 import argparse
 import importlib
-import json
 import logging
 import os
 
@@ -36,7 +26,7 @@ from src.models.linear_ar import NaiveRandomWalk, diebold_mariano_test, evaluate
 
 
 def load_model_class(model_name):
-    """Wczytuje klasę Model z pliku src/models/<model_name>.py."""
+    """Klasa Model z pliku src/models/<model_name>.py."""
     return importlib.import_module(f"src.models.{model_name}").Model
 
 
@@ -56,7 +46,7 @@ def fit_predict(model_class, seed, y, gt, train_end, val_end):
 
 def make_row(info, feature_set, label, actual, pred, prev, base_pred, rw_pred, alpha):
     """Jeden wiersz tabeli wyników: miary błędów i testy Diebolda-Mariano.
-    base_pred - prognoza tego samego modelu bez GT, rw_pred - prognoza modelu naiwnego."""
+    base_pred - prognoza modelu bez GT, rw_pred - prognoza modelu naiwnego."""
     row = dict(info)
     row["feature_set"] = feature_set
     row["selected_p"] = label
@@ -85,8 +75,7 @@ def save_predictions(out_dir, file_name, dates, actual, pred):
 
 
 def forecast_target(run, info, y, variants, file_tag, ds, alpha, out_dir):
-    """Prognozy dla jednego celu: model naiwny oraz model w każdym wariancie GT.
-    variants = {nazwa: tabela cech GT albo None (model bez GT)}."""
+    """Model naiwny i model w każdym wariancie GT (variants = {nazwa: cechy GT albo None})."""
     test = y[ds.val_end:]
     prev = y[ds.val_end - 1:-1]
     rw = NaiveRandomWalk().predict_range(y, ds.val_end, len(y))
@@ -149,8 +138,8 @@ def run_for_portfolio(run, pid, out_dir):
     prev = y[ds.val_end - 1:-1]
     save_forecast_plot(out_dir, pid, ds.dates[ds.val_end:], test, {
         "RW": rw, short: preds["baseline"],
-        f"{short}X macro" if short == "AR" else f"{short} GT macro": preds["with_gt_macro"],
-        f"{short}X asset" if short == "AR" else f"{short} GT asset": preds["with_gt_asset"],
+        f"{short} GT macro": preds["with_gt_macro"],
+        f"{short} GT asset": preds["with_gt_asset"],
     })
 
     # 2. portfel - osobny model dla każdego aktywa, prognozy dodane z wagami (liczbą jednostek)
@@ -182,8 +171,7 @@ def run_for_portfolio(run, pid, out_dir):
 
 
 def add_relative_rmse(summary):
-    """Dodaje kolumnę RMSE_vs_RW = RMSE modelu / RMSE modelu naiwnego (poniżej 1 = lepszy od naiwnego).
-    Jest bezwymiarowa, więc można porównywać portfel z pojedynczą spółką."""
+    """RMSE_vs_RW = RMSE modelu / RMSE modelu naiwnego (poniżej 1 = lepszy od naiwnego)."""
     naive = summary[summary["feature_set"] == "naive_rw"][["portfolio", "target_mode", "RMSE"]]
     naive = naive.rename(columns={"RMSE": "RMSE_RW"})
     summary = summary.merge(naive, on=["portfolio", "target_mode"], how="left")
@@ -203,9 +191,7 @@ def save_rmse_chart(summary, out_dir, model_name):
     plt.close()
 
 
-def run_model(model_name, out_dir, portfolios, synthetic=False, bottom_up=True, seed=42,
-              summary_file="metrics_summary.csv", chart_title=None):
-    """Uruchamia model na wskazanych portfelach i zapisuje wyniki w out_dir. Zwraca tabelę wyników."""
+def run_model(model_name, out_dir, portfolios, synthetic=False, bottom_up=True, seed=42):
     np.random.seed(seed)
     model_class = load_model_class(model_name)
     run = {
@@ -219,8 +205,8 @@ def run_model(model_name, out_dir, portfolios, synthetic=False, bottom_up=True, 
 
     results = [run_for_portfolio(run, pid, out_dir) for pid in portfolios]
     summary = add_relative_rmse(pd.concat(results, ignore_index=True))
-    summary.round(4).to_csv(os.path.join(out_dir, summary_file), index=False)
-    save_rmse_chart(summary, out_dir, chart_title or model_class.name)
+    summary.round(4).to_csv(os.path.join(out_dir, "metrics_summary.csv"), index=False)
+    save_rmse_chart(summary, out_dir, model_class.name)
     return summary
 
 
@@ -228,11 +214,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, help="nazwa pliku z src/models/ bez .py, np. ar")
     parser.add_argument("--portfolio", default="diversified_9")
-    parser.add_argument("--all-presets", action="store_true", help="powtórz dla wszystkich portfeli")
-    parser.add_argument("--synthetic", action="store_true", help="dane sztuczne - tylko test działania kodu")
-    parser.add_argument("--no-bottom-up", action="store_true", help="pomiń prognozę oddolną (szybciej)")
-    parser.add_argument("--seed", type=int, default=42, help="ziarno losowości (dla modeli losowych)")
-    parser.add_argument("--tag", default="", help="dopisek do nazwy przebiegu, np. hidden64")
+    parser.add_argument("--all-presets", action="store_true")
+    parser.add_argument("--synthetic", action="store_true", help="dane sztuczne, tylko test kodu")
+    parser.add_argument("--no-bottom-up", action="store_true", help="bez prognozy oddolnej (szybciej)")
+    parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -240,20 +225,11 @@ def main():
     if args.all_presets:
         portfolios = ["diversified_9"] + list(ROBUSTNESS_PRESETS)
 
-    run_id = f"s{args.seed}" + (f"_{args.tag}" if args.tag else "")
-    base_dir = os.path.join("results", "step3_synthetic" if args.synthetic else "step3")
-    out_dir = os.path.join(base_dir, args.model, run_id)
-
+    out_dir = os.path.join("results", "step3_synthetic" if args.synthetic else "step3", args.model)
     summary = run_model(args.model, out_dir, portfolios, synthetic=args.synthetic,
                         bottom_up=not args.no_bottom_up, seed=args.seed)
 
-    config = {"model": args.model, "run_id": run_id, "seed": args.seed, "tag": args.tag,
-              "portfolios": portfolios, "synthetic": args.synthetic, "bottom_up": not args.no_bottom_up,
-              "grid": load_model_class(args.model).grid}
-    with open(os.path.join(out_dir, "config.json"), "w", encoding="utf-8") as f:
-        json.dump(config, f, indent=2, ensure_ascii=False, default=str)
-
-    print(f"\n=== WYNIKI: {args.model} ({run_id}) -> {out_dir} ===")
+    print(f"\n=== WYNIKI: {args.model} -> {out_dir} ===")
     print(summary.round(4).to_string(index=False))
 
 
