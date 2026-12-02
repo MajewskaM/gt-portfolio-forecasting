@@ -1,0 +1,13 @@
+portfolio,part,mean_daily_return_%,std_daily_return_%
+diversified_9,ucząca,0.0653,1.1298
+diversified_9,walidacyjna,0.0555,1.2072
+diversified_9,testowa,0.0751,0.6428
+tech_heavy,ucząca,0.106,1.7931
+tech_heavy,walidacyjna,0.0577,1.8865
+tech_heavy,testowa,0.1262,1.0467
+defensive,ucząca,0.0436,0.7902
+defensive,walidacyjna,0.0044,0.8026
+defensive,testowa,0.032,0.525
+commodities_tilted,ucząca,0.0506,1.0967
+commodities_tilted,walidacyjna,0.0586,1.2505
+commodities_tilted,testowa,0.0688,0.7191

@@ -6,3 +6,4 @@ data/cache/
 *.egg-info/
 # wyniki prób na danych sztucznych (--synthetic)
 results/*_synthetic/
+venv/

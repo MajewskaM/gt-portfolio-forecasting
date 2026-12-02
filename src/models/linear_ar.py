@@ -89,3 +89,25 @@ class LinearAR:
         features = features_for_day(r, X, t, self.selected_p_)
         predicted_return = float(np.dot(features, self.coef_))
         return float(y[t - 1] * np.exp(predicted_return))
+    
+    def predict_multi_step(self, y, origin, horizon=5, X=None):
+        """Rekurencyjna prognoza cen na `horizon` sesji po dniu `origin` (ostatni dzień ze znaną ceną)."""
+        y_arr = np.asarray(y, dtype=float)
+        if origin < self.selected_p_ or origin + horizon >= len(y_arr):
+            raise ValueError("Nieprawidłowy punkt startowy lub horyzont prognozy.")
+
+        returns = list(log_returns(y_arr[: origin + 1]))
+        x_known = None if X is None else np.asarray(X, dtype=float)[origin + 1]
+        price = float(y_arr[origin])
+        predictions = []
+
+        for _ in range(horizon):
+            features = [1.0] + [returns[-k] for k in range(1, self.selected_p_ + 1)]
+            if x_known is not None:
+                features += list(x_known)
+            r_hat = float(np.dot(features, self.coef_))
+            returns.append(r_hat)
+            price = float(price * np.exp(r_hat))
+            predictions.append(price)
+
+        return np.asarray(predictions, dtype=float)
