@@ -1,0 +1,41 @@
+portfolio,series,ADF_pvalue,KPSS_pvalue,ADF_says_stationary,KPSS_says_stationary
+diversified_9,"log wartości portfela (poziom), część ucząca",0.402,0.01,False,False
+diversified_9,"log-zwroty portfela, część ucząca",0.0,0.1,True,True
+diversified_9,"log-zwroty portfela, cała próba",0.0,0.1,True,True
+diversified_9,"GT (Trend_SVI_MACRO), część ucząca",0.0051,0.1,True,True
+diversified_9,"GT (Trend_SVI_SPY), część ucząca",0.0057,0.0405,True,False
+diversified_9,"GT (Trend_SVI_MSFT), część ucząca",0.0446,0.01,True,False
+diversified_9,"GT (Trend_SVI_AAPL), część ucząca",0.0596,0.01,False,False
+diversified_9,"GT (Trend_SVI_JPM), część ucząca",0.1339,0.0201,False,False
+diversified_9,"GT (Trend_SVI_JNJ), część ucząca",0.0561,0.0336,False,False
+diversified_9,"GT (Trend_SVI_XOM), część ucząca",0.0556,0.01,False,False
+diversified_9,"GT (Trend_SVI_PG), część ucząca",0.0001,0.1,True,True
+diversified_9,"GT (Trend_SVI_GLD), część ucząca",0.0023,0.01,True,False
+diversified_9,"GT (Trend_SVI_TLT), część ucząca",0.1804,0.01,False,False
+tech_heavy,"log wartości portfela (poziom), część ucząca",0.4281,0.01,False,False
+tech_heavy,"log-zwroty portfela, część ucząca",0.0,0.1,True,True
+tech_heavy,"log-zwroty portfela, cała próba",0.0,0.1,True,True
+tech_heavy,"GT (Trend_SVI_MACRO), część ucząca",0.0051,0.1,True,True
+tech_heavy,"GT (Trend_SVI_MSFT), część ucząca",0.0446,0.01,True,False
+tech_heavy,"GT (Trend_SVI_AAPL), część ucząca",0.0596,0.01,False,False
+tech_heavy,"GT (Trend_SVI_GOOGL), część ucząca",0.0879,0.01,False,False
+tech_heavy,"GT (Trend_SVI_QQQ), część ucząca",0.1191,0.01,False,False
+tech_heavy,"GT (Trend_SVI_SPY), część ucząca",0.0057,0.0405,True,False
+defensive,"log wartości portfela (poziom), część ucząca",0.2198,0.01,False,False
+defensive,"log-zwroty portfela, część ucząca",0.0,0.1,True,True
+defensive,"log-zwroty portfela, cała próba",0.0,0.1,True,True
+defensive,"GT (Trend_SVI_MACRO), część ucząca",0.0051,0.1,True,True
+defensive,"GT (Trend_SVI_JNJ), część ucząca",0.0561,0.0336,False,False
+defensive,"GT (Trend_SVI_PG), część ucząca",0.0001,0.1,True,True
+defensive,"GT (Trend_SVI_GLD), część ucząca",0.0023,0.01,True,False
+defensive,"GT (Trend_SVI_TLT), część ucząca",0.1804,0.01,False,False
+defensive,"GT (Trend_SVI_SPY), część ucząca",0.0057,0.0405,True,False
+commodities_tilted,"log wartości portfela (poziom), część ucząca",0.444,0.01,False,False
+commodities_tilted,"log-zwroty portfela, część ucząca",0.0,0.1,True,True
+commodities_tilted,"log-zwroty portfela, cała próba",0.0,0.1,True,True
+commodities_tilted,"GT (Trend_SVI_MACRO), część ucząca",0.0051,0.1,True,True
+commodities_tilted,"GT (Trend_SVI_GLD), część ucząca",0.0023,0.01,True,False
+commodities_tilted,"GT (Trend_SVI_SLV), część ucząca",0.0015,0.01,True,False
+commodities_tilted,"GT (Trend_SVI_SPY), część ucząca",0.0057,0.0405,True,False
+commodities_tilted,"GT (Trend_SVI_QQQ), część ucząca",0.1191,0.01,False,False
+commodities_tilted,"GT (Trend_SVI_MSFT), część ucząca",0.0446,0.01,True,False
