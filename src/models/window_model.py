@@ -72,6 +72,36 @@ class WindowModel:
             f_mean, f_std, t_mean, t_std = self._scaling
             r_pred = self.estimator_.predict((F - f_mean) / f_std) * t_std + t_mean
         return y[start - 1:end - 1] * np.exp(np.asarray(r_pred, dtype=float).ravel())
+    
+    def predict_multi_step(self, y, origin, horizon=5, X=None):
+        """ Recursive multi-step forecasting.
+        Parameters y : array-like (Historical prices), origin : int (Index of the last day with a known price), horizon : int (Number of sessions to forecast),
+        X : array-like or None (Google Trends features)
+        Returns np.ndarray (Predicted prices for the next horizon sessions) """
+
+        y_work = np.asarray(y, dtype=float).copy()
+
+        if origin < 0 or origin >= len(y_work):
+            raise ValueError("Invalid forecast origin.")
+        if horizon < 1 or origin + horizon >= len(y_work):
+            raise ValueError("Invalid forecast horizon.")
+
+        X_work = None
+        if X is not None:
+            X_work = np.asarray(X, dtype=float).copy()
+            # Zamrożenie cech GT na poziomie znanym po zamknięciu dnia origin (brak wycieku z kolejnych tygodni)
+            if origin + 1 < len(X_work):
+                X_work[origin + 1:] = X_work[origin + 1]
+
+        predictions = []
+
+        for step in range(1, horizon + 1):
+            target_idx = origin + step
+            prediction = self.predict_range(y_work,target_idx,target_idx + 1,X_work)[0]
+            predictions.append(float(prediction))
+            y_work[target_idx] = prediction
+
+        return np.asarray(predictions)
 
     def fit(self, y_train, y_val, X_train=None, X_val=None):
         """Wybór ustawień na val, potem ponowne uczenie na train+val."""
