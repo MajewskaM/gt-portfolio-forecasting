@@ -1,0 +1,9 @@
+portfolio,target_mode,target_name,aggregation,feature_set,selected_p,MAE,RMSE,MAPE_%,DA_%,DM_stat_vs_base,DM_pvalue,significant_005,DM_stat_vs_RW,DM_pvalue_vs_RW,RMSE_vs_RW
+diversified_9,portfolio,diversified_9,direct,naive_rw,RW,1068.6053,1363.8422,0.5039,,,,False,,,1.0
+diversified_9,portfolio,diversified_9,direct,baseline,"LSTM(window=20, units=64, dropout=0.1)",1089.6916,1376.9775,0.5141,50.2646,,,False,0.8832,0.3783,1.0096
+diversified_9,portfolio,diversified_9,direct,with_gt_macro,"LSTM(window=20, units=32, dropout=0.2)",1091.4787,1381.894,0.5148,50.2646,0.2284,0.8196,False,1.2248,0.2222,1.0132
+diversified_9,portfolio,diversified_9,direct,with_gt_asset,"LSTM(window=5, units=64, dropout=0.2)",1311.8997,1653.1796,0.6168,52.381,3.6907,0.0003,True,3.8118,0.0002,1.2121
+diversified_9,single_asset,MSFT,single,naive_rw,RW,3.5382,4.634,1.0929,,,,False,,,1.0
+diversified_9,single_asset,MSFT,single,baseline,"LSTM(window=10, units=32, dropout=0.2)",3.5303,4.652,1.0914,53.9683,,,False,0.5119,0.6093,1.0039
+diversified_9,single_asset,MSFT,single,with_gt_macro,"LSTM(window=5, units=32, dropout=0.2)",3.5226,4.6292,1.0875,50.2646,-0.8772,0.3815,False,-0.179,0.8581,0.9989
+diversified_9,single_asset,MSFT,single,with_gt_asset,"LSTM(window=5, units=32, dropout=0.2)",3.5271,4.6125,1.0914,55.0265,-1.057,0.2919,False,-0.4804,0.6315,0.9954
